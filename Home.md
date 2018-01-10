@@ -12,7 +12,8 @@ That’s also a way to learn about different tools and solutions.
 ## Prerequisites before trying any proposed solution
 
 Right now, it is expected to have both a Hadoop and Spark cluster, configured with Yarn. No installation guides are proposed for those.
-Also, only GNU/Linux is supported.
+As some solutions need to compile code, Gradle (https://gradle.org/) is also expected.
+Finally, only GNU/Linux is supported.
 
 ## Documentation
 
