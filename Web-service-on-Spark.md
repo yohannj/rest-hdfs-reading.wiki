@@ -1,7 +1,6 @@
 As a general computation engine, Spark is not optimized for this kind of workload. However, it proposes a great deal of flexibility and can store data in memory.
 
 # Getting the web service up and running
-
 **Step 1:** Create an account on github and fork the rest-hdfs-reading project.
 
 **Step 2:** Checkout the code.
@@ -24,9 +23,7 @@ $> spark-submit --class main.Main --master spark://<spark_master_address> --depl
 ```
 
 # Web service entry points
-
 ## Load data in memory
-
 At first, the web services knows no data. In order to have acceptable performance from the get go when querying the data, it has to already be in memory.
 
 To load data, send a POST request to http://<driver_address>:1337/load. The body follows the following structure:
@@ -39,7 +36,6 @@ To load data, send a POST request to http://<driver_address>:1337/load. The body
 ```
 
 ## Query data
-
 The project is using Spark SQL under the hood to query data. To do so send a POST request to http://<driver_address>:1337/query. The body follows the following structure:
 ```
 {
@@ -47,7 +43,6 @@ The project is using Spark SQL under the hood to query data. To do so send a POS
 }
 ```
 # Benchmark
-
 ## Load data
 Send a POST request to http://<driver_address>:1337/load, with the following body
 ```
@@ -59,7 +54,6 @@ Send a POST request to http://<driver_address>:1337/load, with the following bod
 ```
 
 ## Query data
-
 ### Single output row
 Send a POST request to http://<driver_address>:1337/query, with the following body
 ```
