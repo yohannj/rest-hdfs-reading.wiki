@@ -9,7 +9,7 @@ This dataset is aimed to provide a quick benchmark for single node clusters.
 
 ## Setup the dataset
 
-**Step 1:** Create on account on Kaggle: https://www.kaggle.com
+**Step 1:** Create on account on [Kaggle](https://www.kaggle.com)
 
 **Step 2:** Download and extract the dataset: https://www.kaggle.com/epa/carbon-monoxide/downloads/carbon-monoxide.zip
 
