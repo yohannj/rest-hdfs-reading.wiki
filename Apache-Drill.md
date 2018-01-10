@@ -25,6 +25,11 @@ $> $DRILL_HOME/bin/drill-embedded
 $> curl -X POST -H "Content-Type: application/json" -d '{"name":"hdfs", "config": {"type": "file", "enabled": true, "connection": "hdfs://<hdfs_master_server_address>:9000/", "workspaces": { "root": { "location": "/", "writable": false, "defaultInputFormat": null}}, "formats": null}}' http://<drill_server_address>:8047/storage/hdfs.json
 ```
 
+## Stop Drill
+```
+0: jdbc:drill:zk=local> !quit
+```
+
 # Query data
 Send a POST request to http://<drill_server_address>:8047/query.json. The body follows the following structure (for SQL query):
 ```
