@@ -1,0 +1,27 @@
+# Carbon Monoxide Daily Summary
+
+## Why using this dataset
+
+The **Carbon Monoxide Daily Summary** is available on Kaggle, it proposes daily data over 27 years.
+The dataset contains more than 2Gb of data, partitioned over 8 million rows.
+
+This dataset is aimed to provide a quick benchmark for single node clusters.
+
+## Setup the dataset
+
+**Step 1:** Create on account on Kaggle: https://www.kaggle.com
+
+**Step 2:** Download and extract the dataset: https://www.kaggle.com/epa/carbon-monoxide/downloads/carbon-monoxide.zip
+
+**Step 3:** Send the file on HDFS
+```
+hdfs dfs -mkdir -p /user/hadoop/rest-hdfs-reading/datasets
+hdfs dfs -put epa_co_daily_summary.csv /user/hadoop/rest-hdfs-reading/datasets
+```
+
+**Step 4:** Create a copy of the dataset in Parquet format. The format used to store the data on HDFS has an importance for benchmarks.
+```
+spark-shell
+spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.pqt")
+:q
+```
