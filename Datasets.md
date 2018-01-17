@@ -22,9 +22,11 @@ $> hdfs dfs -put epa_co_daily_summary.csv /user/hadoop/rest-hdfs-reading/dataset
 **Step 4:** Create four copy of the dataset in Parquet format. The format used to store the data on HDFS has an importance for benchmarks. Having four copy serves to try different number of files and verify if sorting each file can lead to better performance.
 ```
 $> spark-shell
-$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.pqt")
-$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_sorted.pqt")
-$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").repartition(8).write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_partitioned.pqt")
-$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").repartition(8).sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_partitioned_sorted.pqt")
+$> val df = spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv")
+$> df.write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.pqt")
+$> df.sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_sorted.pqt")
+$> df.repartition(8).write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_partitioned.pqt")
+$> df.repartition(8).sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_partitioned_sorted.pqt")
+$> df.withColumn("date_local", from_unixtime(unix_timestamp($"date_local"), "yyyyMMdd").cast(IntegerType)).repartition(8).sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_new_type_partitioned_sorted.pqt")
 $> :q
 ```
