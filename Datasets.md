@@ -19,9 +19,12 @@ $> hdfs dfs -mkdir -p /user/hadoop/rest-hdfs-reading/datasets
 $> hdfs dfs -put epa_co_daily_summary.csv /user/hadoop/rest-hdfs-reading/datasets
 ```
 
-**Step 4:** Create a copy of the dataset in Parquet format. The format used to store the data on HDFS has an importance for benchmarks.
+**Step 4:** Create four copy of the dataset in Parquet format. The format used to store the data on HDFS has an importance for benchmarks. Having four copy serves to try different number of files and verify if sorting each file can lead to better performance.
 ```
 $> spark-shell
 $> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.pqt")
+$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_sorted.pqt")
+$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").repartition(8).write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_partitioned.pqt")
+$> spark.read.option("header", "true").option("inferSchema", "true").csv("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary.csv").repartition(8).sortWithinPartitions("date_local").write.format("parquet").save("/user/hadoop/rest-hdfs-reading/datasets/epa_co_daily_summary_partitioned_sorted.pqt")
 $> :q
 ```
