@@ -8,18 +8,16 @@ Gathering data is one thing, but accessing it in real time is another thing. In 
 That’s also a way to learn about different tools and solutions.
 
 ## Prerequisites before trying any proposed solution
-Right now, it is expected to have both a Hadoop and Spark cluster, configured with Yarn. No installation guides are proposed for those.
+In order to have a clean benchmark environment, with reproduicable results, services are running with [Docker](https://www.docker.com/).
 
-As some solutions need to compile code, [Gradle](https://gradle.org/) is also expected.
+Some solutions need to compile code, for this purpose [Gradle](https://gradle.org/) is expected.
 
-Finally, only GNU/Linux is supported.
+## Solutions / Technology used
+[Apache-Drill](https://drill.apache.org/), a query engine to read HDFS data.
 
-## Solutions
-[Apache-Drill](https://github.com/yohannj/rest-hdfs-reading/wiki/Apache-Drill), a query engine to read HDFS data.
+[Apache-Ignite](https://ignite.apache.org/), used as an in memory file system over HDFS.
 
-[Apache-Ignite](https://github.com/yohannj/rest-hdfs-reading/wiki/Apache-Ignite), proposed as an in memory file system over HDFS (installation only for the moment).
+A WebService running on [Apache-Spark](https://spark.apache.org/) as a long-running job. Serves as an alternative to Apache-Drill to query HDFS data.
 
-[Apache-Spark](https://github.com/yohannj/rest-hdfs-reading/wiki/Web-service-on-Spark), a long-running job working as a WebService.
-
-## Benchmark
-[Datasets](https://github.com/yohannj/rest-hdfs-reading/wiki/Datasets) that will be used for benchmarks later.
+## Getting started
+[Datasets](https://github.com/yohannj/rest-hdfs-reading/wiki/Datasets) that can be used for benchmarks.
