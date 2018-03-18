@@ -8,7 +8,7 @@ Gathering data is one thing, but accessing it in real time is another thing. In 
 That’s also a way to learn about different tools and solutions.
 
 ## Prerequisites before trying any proposed solution
-In order to have a clean benchmark environment, with reproduicable results, services are running with [Docker](https://www.docker.com/).
+In order to have a clean benchmark environment, with reproducible results, services are running with [Docker](https://www.docker.com/).
 
 Some solutions need to compile code, for this purpose [Gradle](https://gradle.org/) is expected.
 
